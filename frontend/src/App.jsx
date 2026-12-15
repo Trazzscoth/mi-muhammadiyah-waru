@@ -1,30 +1,27 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-
-// Placeholder sementara. Nanti tiap halaman diganti isi sebenarnya.
-function Segera({ judul }) {
-  return <h1>{judul}</h1>;
-}
-
-function NotFound() {
-  return (
-    <>
-      <h1>404</h1>
-      <p>Halaman yang kamu cari tidak ditemukan.</p>
-    </>
-  );
-}
+import Beranda from "./pages/Beranda";
+import Profil from "./pages/Profil";
+import Layanan from "./pages/Layanan";
+import LayananDetail from "./pages/LayananDetail";
+import Berita from "./pages/Berita";
+import BeritaDetail from "./pages/BeritaDetail";
+import Agenda from "./pages/Agenda";
+import Kontak from "./pages/Kontak";
+import NotFound from "./pages/NotFound";
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<Segera judul="Beranda" />} />
-        <Route path="/profil" element={<Segera judul="Profil" />} />
-        <Route path="/layanan" element={<Segera judul="Layanan" />} />
-        <Route path="/berita" element={<Segera judul="Berita" />} />
-        <Route path="/agenda" element={<Segera judul="Agenda" />} />
-        <Route path="/kontak" element={<Segera judul="Kontak" />} />
+        <Route path="/" element={<Beranda />} />
+        <Route path="/profil" element={<Profil />} />
+        <Route path="/layanan" element={<Layanan />} />
+        <Route path="/layanan/:slug" element={<LayananDetail />} />
+        <Route path="/berita" element={<Berita />} />
+        <Route path="/berita/:slug" element={<BeritaDetail />} />
+        <Route path="/agenda" element={<Agenda />} />
+        <Route path="/kontak" element={<Kontak />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
