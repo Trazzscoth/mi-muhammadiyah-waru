@@ -1,30 +1,32 @@
-import { useEffect, useState } from "react";
+import { Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
 
-const API_URL = import.meta.env.VITE_API_URL;
+// Placeholder sementara. Nanti tiap halaman diganti isi sebenarnya.
+function Segera({ judul }) {
+  return <h1>{judul}</h1>;
+}
+
+function NotFound() {
+  return (
+    <>
+      <h1>404</h1>
+      <p>Halaman yang kamu cari tidak ditemukan.</p>
+    </>
+  );
+}
 
 export default function App() {
-  const [profil, setProfil] = useState(null);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch(`${API_URL}/api/profil/`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then(setProfil)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
-
-  if (loading) return <p>Memuat...</p>;
-  if (error) return <p>API tidak dapat diakses: {error}</p>;
-
   return (
-    <main>
-      <h1>{profil.nama}</h1>
-      <p>{profil.alamat}</p>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Segera judul="Beranda" />} />
+        <Route path="/profil" element={<Segera judul="Profil" />} />
+        <Route path="/layanan" element={<Segera judul="Layanan" />} />
+        <Route path="/berita" element={<Segera judul="Berita" />} />
+        <Route path="/agenda" element={<Segera judul="Agenda" />} />
+        <Route path="/kontak" element={<Segera judul="Kontak" />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
