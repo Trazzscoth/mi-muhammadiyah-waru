@@ -66,7 +66,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 # --- Database: kosong -> SQLite, berisi URL -> PostgreSQL (Supabase/Neon) ---
 if os.environ.get("DATABASE_URL"):
     DATABASES = {
-        "default": dj_database_url.parse(os.environ["DATABASE_URL"], conn_max_age=600)
+        "default": dj_database_url.parse(os.environ["DATABASE_URL"], conn_max_age=0)
     }
 else:
     DATABASES = {
