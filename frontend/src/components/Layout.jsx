@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet } from "react-router-dom";
 import { useAmbil } from "../useAmbil";
 
 const MENU = [
@@ -24,21 +24,10 @@ export default function Layout() {
           <NavLink to="/" className="merek">
             {p ? p.nama_singkat : "Memuat..."}
           </NavLink>
-          <button
-            className="tombol-menu"
-            onClick={() => setBuka(!buka)}
-            aria-label="Buka menu"
-          >
-            ☰
-          </button>
+          <button className="tombol-menu" onClick={() => setBuka(!buka)} aria-label="Buka menu">☰</button>
           <nav className={buka ? "menu terbuka" : "menu"}>
             {MENU.map((m) => (
-              <NavLink
-                key={m.to}
-                to={m.to}
-                end={m.end}
-                onClick={() => setBuka(false)}
-              >
+              <NavLink key={m.to} to={m.to} end={m.end} onClick={() => setBuka(false)}>
                 {m.label}
               </NavLink>
             ))}
@@ -63,18 +52,14 @@ export default function Layout() {
             {tautan.error && <p>Tautan tidak dapat dimuat.</p>}
             <ul>
               {(tautan.data ?? []).map((t) => (
-                <li key={t.id}>
-                  <a href={t.url} target="_blank" rel="noreferrer">
-                    {t.nama}
-                  </a>
-                </li>
+                <li key={t.id}><a href={t.url} target="_blank" rel="noreferrer">{t.nama}</a></li>
               ))}
             </ul>
           </div>
         </div>
         <p className="wadah catatan">
-          Website ini dibuat untuk tugas kuliah Pemrograman Berbasis Web
-          Framework, bukan website resmi {p ? p.nama : "organisasi"}.
+          <Link to="/masuk">Masuk pengurus</Link> &middot;{" "}
+          Website ini dibuat untuk tugas kuliah Pemrograman Berbasis Web Framework, bukan website resmi {p ? p.nama : "organisasi"}.
         </p>
       </footer>
     </div>

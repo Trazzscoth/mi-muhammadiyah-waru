@@ -112,3 +112,27 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   .menu.terbuka { display: flex; }
   .footer-isi, .dua-kolom { grid-template-columns: 1fr; }
 }
+
+/* Dasbor pengurus */
+.kotak-masuk { max-width: 380px; margin: 24px auto; }
+.baris-judul { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.baris-tombol { display: flex; gap: 8px; }
+.tab { display: flex; gap: 8px; margin: 12px 0 20px; border-bottom: 2px solid var(--garis); }
+.tab button { background: none; color: var(--teks); border-radius: 8px 8px 0 0; }
+.tab button.aktif { background: var(--hijau); color: #fff; }
+button.sekunder { background: #fff; color: var(--hijau); border: 1px solid var(--hijau); }
+button.sekunder:hover:not(:disabled) { background: #e8f3ec; }
+button.bahaya { background: #b42318; }
+button.bahaya:hover:not(:disabled) { background: #8f1c12; }
+select { font: inherit; padding: 10px 12px; border: 1px solid var(--garis); border-radius: 8px; width: 100%; }
+.geser-x { overflow-x: auto; }
+.tabel { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--garis); }
+.tabel th, .tabel td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--garis); }
+.tabel .aksi { display: flex; gap: 6px; }
+.lencana { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: #e5e7eb; }
+.lencana.terbit { background: #d7f0e0; color: var(--hijau-tua); }
+.sampul.kecil { height: 90px; width: 160px; }
+.daftar-pesan { display: grid; gap: 10px; }
+.pesan { background: #fff; border: 1px solid var(--garis); border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.pesan.baru { border-left: 4px solid var(--hijau); }
+.pesan header { display: flex; gap: 8px; align-items: center; }

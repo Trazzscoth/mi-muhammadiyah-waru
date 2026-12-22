@@ -9,6 +9,8 @@ import BeritaDetail from "./pages/BeritaDetail";
 import Agenda from "./pages/Agenda";
 import Kontak from "./pages/Kontak";
 import NotFound from "./pages/NotFound";
+import Masuk from "./pages/Masuk";
+import Kelola from "./pages/Kelola";
 
 export default function App() {
   return (
@@ -22,6 +24,8 @@ export default function App() {
         <Route path="/berita/:slug" element={<BeritaDetail />} />
         <Route path="/agenda" element={<Agenda />} />
         <Route path="/kontak" element={<Kontak />} />
+        <Route path="/masuk" element={<Masuk />} />
+        <Route path="/kelola" element={<Kelola />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
