@@ -110,3 +110,34 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "REST API untuk website profil MI Muhammadiyah Waru.",
     "VERSION": "1.0.0",
 }
+# --- Penyimpanan file: isi SUPABASE_S3_* -> Supabase Storage, kosong -> folder media ---
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+}
+
+if os.environ.get("SUPABASE_S3_ACCESS_KEY_ID"):
+    ref = os.environ["SUPABASE_PROJECT_REF"]
+    bucket = os.environ.get("SUPABASE_BUCKET", "media")
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": bucket,
+            "endpoint_url": f"https://{ref}.storage.supabase.co/storage/v1/s3",
+            "region_name": os.environ.get("SUPABASE_S3_REGION", "ap-southeast-1"),
+            "access_key": os.environ["SUPABASE_S3_ACCESS_KEY_ID"],
+            "secret_key": os.environ["SUPABASE_S3_SECRET_ACCESS_KEY"],
+            "addressing_style": "path",
+            "signature_version": "s3v4",
+            "default_acl": None,
+            "querystring_auth": False,
+            "file_overwrite": False,
+            "custom_domain": f"{ref}.supabase.co/storage/v1/object/public/{bucket}",
+        },
+    }
+
+# --- Keamanan saat produksi (di belakang proxy HTTPS milik hosting) ---
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
