@@ -15,7 +15,7 @@ Website profil madrasah untuk tugas mata kuliah Pemrograman Web Berbasis Framewo
 |---|---|
 | Nama | MI Muhammadiyah Waru |
 | Jenis | AUM Pendidikan |
-| Wilayah | TODO |
+| Wilayah | Sukoharjo |
 | Organisasi induk | PCM Baki |
 
 ## Sumber data
