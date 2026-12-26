@@ -13,3 +13,11 @@ urlpatterns = [
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
     path("api/", include("situs.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Sajikan file media untuk Docker lokal (diaktifkan lewat SERVE_MEDIA)
+import os
+from django.conf import settings
+from django.urls import re_path
+from django.views.static import serve
+
+if os.environ.get("SERVE_MEDIA") == "True":
+    urlpatterns += [re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT})]
