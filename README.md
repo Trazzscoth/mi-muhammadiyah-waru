@@ -123,7 +123,11 @@ Buka http://localhost:5173.
 
 ## Menjalankan lewat Docker
 
-TODO: belum tersedia.
+Jalankan `docker compose up --build`, lalu buka http://localhost:3000 (API: http://localhost:8000/api/, dokumentasi: http://localhost:8000/api/docs/).
+
+Isi data: `docker compose exec api uv run python manage.py seed_data`
+
+Buat akun staf: `docker compose exec api uv run python manage.py createsuperuser`
 
 ## Variabel lingkungan
 

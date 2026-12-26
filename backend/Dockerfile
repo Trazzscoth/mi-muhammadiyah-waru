@@ -3,7 +3,7 @@ ENV PYTHONUNBUFFERED=1 UV_NO_SYNC=1 UV_CACHE_DIR=/tmp/uv-cache PATH="/app/.venv/
 WORKDIR /app
 RUN pip install --no-cache-dir uv
 COPY pyproject.toml uv.lock ./
-RUN UV_NO_SYNC=0 uv sync --frozen --no-dev
+RUN UV_NO_SYNC=0 uv sync --frozen --no-dev && rm -rf /tmp/uv-cache
 COPY . .
 RUN SECRET_KEY=hanya-untuk-build python manage.py collectstatic --noinput
 RUN useradd --create-home app && mkdir -p /app/media && chown -R app:app /app/media
