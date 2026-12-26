@@ -21,7 +21,9 @@ export default function Layout() {
     <div className="halaman">
       <header className="header">
         <div className="wadah header-isi">
-          <NavLink to="/" className="merek">
+          <NavLink to="/" className="merek" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <img src="/muhammadiyah.svg" alt="Logo Muhammadiyah" width="40" height="40"
+              style={{ objectFit: "contain", background: "#fff", borderRadius: "50%", padding: 2 }} />
             {p ? p.nama_singkat : "Memuat..."}
           </NavLink>
           <button className="tombol-menu" onClick={() => setBuka(!buka)} aria-label="Buka menu">☰</button>
@@ -59,7 +61,12 @@ export default function Layout() {
         </div>
         <p className="wadah catatan">
           <Link to="/masuk">Masuk pengurus</Link> &middot;{" "}
-          Website ini dibuat untuk tugas kuliah Pemrograman Berbasis Web Framework, bukan website resmi {p ? p.nama : "organisasi"}.
+          Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework, bukan website resmi {p ? p.nama : "organisasi"}.
+        </p>
+        <p className="wadah catatan">
+          Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg" target="_blank" rel="noreferrer">Wikimedia Commons</a>,
+          lisensi CC BY-SA 4.0
         </p>
       </footer>
     </div>
