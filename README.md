@@ -1,6 +1,6 @@
 # Website MI Muhammadiyah Waru
 
-Website profil madrasah untuk tugas mata kuliah Pemrograman Web Berbasis Framework. **Bukan website resmi MI Muhammadiyah Waru.** Sebagian isinya masih data contoh.
+Website profil madrasah untuk tugas mata kuliah Pemrograman Web Berbasis Framework. **Bukan website resmi MI Muhammadiyah Waru.** 
 
 ## Anggota
 
@@ -22,15 +22,21 @@ Website profil madrasah untuk tugas mata kuliah Pemrograman Web Berbasis Framewo
 
 | Data | Sumber | Tanggal diambil |
 |---|---|---|
-| Profil | TODO | TODO |
-| Layanan, berita, agenda | Data contoh, belum dari madrasah | 25 Desember 2026 |
-| Foto | TODO | TODO |
+| Visi dan misi | https://www.mimwaru.sch.id/visi-dan-misi | 26 Desember 2026 |
+| Alamat, email, layanan | https://www.mimwaru.sch.id | 27 Desember 2026 |
+| NPSN, akreditasi, SK operasional | https://referensi.data.kemdikbud.go.id/tabs.php?npsn=60711700 | 26 Desember 2026 |
+| Sejarah dan telepon | http://mimwarubaki.blogspot.com/2017/05/profil-madrasah.html | 26 Desember 2026 |
+| Tagline | https://www.instagram.com/mim.waru/ | 26 Desember 2026 |
+| Berita Ceria Pandu Athfal | https://www.mimwaru.sch.id/berita/detail/996878/ceria-pandu-athfal-2026-/ | 27 Desember 2026 |
+| Berita Safari Ramadhan | https://web.suaramuhammadiyah.id/2023/04/17/latih-kemandirian-sd-muhammadiyah-pk-kottabarat-ikuti-safari-ramadhan/ | 27 Desember 2026 |
+| Berita PPL | https://www.stimsurakarta.ac.id/2022/12/15/kegiatan-mahasiswa-ppl-stim-surakarta-di-mi-muhammadiyah-waru/kegiatan-mahasiswa/ppl/ | 27 Desember 2026 |
+| Logo Muhammadiyah | https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg | 26 Desember 2026 |
 
-Pengurus MI yang memberi izin: TODO
+Pengurus MI yang memberi izin: Belum ada.
 
 ## Kode yang dipakai ulang dari Tugas 1
 
-TODO (tulis asalnya, atau "Tidak ada")
+Tidak ada.
 
 ## Kontribusi
 
