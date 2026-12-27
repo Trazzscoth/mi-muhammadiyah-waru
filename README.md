@@ -85,6 +85,8 @@ Vercel dipilih karena paket gratisnya tidak meminta kartu dan mendukung Django s
 | Penyimpanan gambar | Supabase Storage |
 | Hosting | Vercel |
 
+GitHub Actions menjalankan test backend dan build frontend setiap push.
+
 ## Menjalankan di laptop
 
 Siapkan Python 3.13 atau lebih baru, [uv](https://docs.astral.sh/uv/), dan Node.js.
