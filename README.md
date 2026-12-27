@@ -63,11 +63,11 @@ flowchart LR
 
 ## Domain
 
-Registrar: TODO. Nama domain: TODO.
+Belum memakai domain sendiri. Website diakses lewat https://mi-waru.vercel.app (HTTPS bawaan Vercel).
 
-| Tipe | Nama | Nilai |
-|---|---|---|
-| TODO | TODO | TODO |
+## Alasan memilih platform
+
+Vercel dipilih karena paket gratisnya tidak meminta kartu dan mendukung Django serta Vite. Supabase dipilih karena menyediakan PostgreSQL dan penyimpanan gambar dalam satu layanan.
 
 ## Fitur
 
