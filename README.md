@@ -31,6 +31,7 @@ Website profil madrasah untuk tugas mata kuliah Pemrograman Web Berbasis Framewo
 | Berita Safari Ramadhan | https://web.suaramuhammadiyah.id/2023/04/17/latih-kemandirian-sd-muhammadiyah-pk-kottabarat-ikuti-safari-ramadhan/ | 27 Desember 2026 |
 | Berita PPL | https://www.stimsurakarta.ac.id/2022/12/15/kegiatan-mahasiswa-ppl-stim-surakarta-di-mi-muhammadiyah-waru/kegiatan-mahasiswa/ppl/ | 27 Desember 2026 |
 | Logo Muhammadiyah | https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg | 26 Desember 2026 |
+| Foto gedung | Dokumentasi pribadi | 28 Desember 2026 |
 
 Pengurus MI yang memberi izin: Belum ada.
 
