@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap");
 :root {
   --hijau: #0b6b3a;
   --hijau-tua: #084d2a;
@@ -172,4 +173,32 @@ button { border-radius: 999px; font-weight: 600; }
   .menu a.active { background: var(--hijau-tua); color: #fff; }
   .hero-gambar { height: 260px; }
   .hero:has(.hero-gambar) .hero-teks { margin-top: -90px; padding: 56px 20px 22px; }
+}
+/* ===== Tema petrol & emas ===== */
+:root { --hijau: #0f5e63; --hijau-tua: #0a3d44; --emas: #e5a93c; --latar: #fbf8f2; --garis: #ece5d8; }
+body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+h1, h2 { font-weight: 800; letter-spacing: -.02em; }
+
+.header { background: var(--hijau-tua); border-bottom: 3px solid var(--emas); }
+.menu a.active { background: var(--emas); color: #1f1a0e; }
+
+.hero { background: var(--hijau-tua); box-shadow: 0 18px 44px rgba(10,61,68,.25); }
+.hero:has(.hero-gambar) .hero-teks { background: linear-gradient(transparent, rgba(7,42,48,.95) 70%); }
+.tagline { color: #f6cf7e; font-weight: 600; }
+
+.angka-item { border-top: 0; background: var(--hijau-tua); color: #e8f1f1; padding: 22px; }
+.angka-item strong { color: var(--emas); font-size: 2.2rem; }
+
+.bagian h2::after { background: var(--emas); }
+.kartu-tautan { border-top: 4px solid var(--hijau); }
+.kartu-tautan:hover { border-color: var(--emas); }
+.daftar-agenda li { border-left-color: var(--emas); }
+
+.footer { background: #082b31; border-top-color: var(--emas); }
+.footer a { color: #f6cf7e; }
+.catatan { border-top-color: #1d4a51; }
+
+@media (max-width: 700px) {
+  .menu { background: var(--hijau-tua); }
+  .menu a.active { background: var(--emas); color: #1f1a0e; }
 }
