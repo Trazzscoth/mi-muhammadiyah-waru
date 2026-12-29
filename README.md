@@ -44,7 +44,7 @@ Tidak ada.
 | Anggota | Bagian yang dikerjakan |
 |---|---|
 | Yoga Suryo Prabowo | Backend, frontend, database, deploy|
-
+| Muhammad Valentino Khansa | Slide Presentasi, Datang Ke Sekolahan |
 ## Arsitektur
 
 ```mermaid
