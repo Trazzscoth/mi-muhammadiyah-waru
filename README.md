@@ -43,8 +43,9 @@ Tidak ada.
 
 | Anggota | Bagian yang dikerjakan |
 |---|---|
-| Yoga Suryo Prabowo | Backend, frontend, database, deploy|
-| Muhammad Valentino Khansa | Slide Presentasi, Datang Ke Sekolahan |
+| Yoga Suryo Prabowo | Backend, frontend, database, deploy |
+| Muhammad Valentino Khansa | Slide Presentasi, Datang Ke Sekolahan, frontend (mode gelap, efek kaca/glassmorphism, animasi gulir dan menu) |
+
 ## Arsitektur
 
 ```mermaid
@@ -75,6 +76,7 @@ Vercel dipilih karena paket gratisnya tidak meminta kartu dan mendukung Django s
 - Halaman publik: Beranda, Profil, Layanan, Berita, Agenda, Kontak, dan halaman 404.
 - Pencarian berita dan formulir kontak dengan validasi dari backend.
 - Dasbor pengurus: login, tambah, ubah, dan hapus berita beserta gambar, serta membaca pesan masuk.
+- Tampilan responsif dengan tema petrol & emas, efek kaca (glassmorphism), mode terang/gelap (tersimpan di `localStorage`), animasi muncul saat digulir, paralaks hero, bilah progres gulir, dan animasi menu mobile.
 
 ## Teknologi
 
