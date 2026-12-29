@@ -33,7 +33,7 @@ Website profil madrasah untuk tugas mata kuliah Pemrograman Web Berbasis Framewo
 | Logo Muhammadiyah | https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg | 26 Desember 2026 |
 | Foto gedung | Dokumentasi pribadi | 28 Desember 2026 |
 
-Pengurus MI yang memberi izin: Belum ada.
+Pengurus MI yang memberi izin: Sudah ada Dari Bapak Arkhanudin Mokhammad.
 
 ## Kode yang dipakai ulang dari Tugas 1
 
