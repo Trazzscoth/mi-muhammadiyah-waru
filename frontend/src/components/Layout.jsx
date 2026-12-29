@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAmbil } from "../useAmbil";
+import { useEfekGulir } from "../useEfekGulir";
 
 const MENU = [
   { to: "/", label: "Beranda", end: true },
@@ -13,32 +14,96 @@ const MENU = [
 
 export default function Layout() {
   const [buka, setBuka] = useState(false);
+  const headerRef = useRef(null);
+  const { pathname, hash } = useLocation();
   const profil = useAmbil("/api/profil/");
   const tautan = useAmbil("/api/tautan/");
   const p = profil.data;
 
+  useEfekGulir(pathname);
+
+  // Tutup menu & gulir ke atas saat berpindah halaman.
+  useEffect(() => {
+    setBuka(false);
+    if (!hash) window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [pathname, hash]);
+
+  // Tutup menu mobile saat menekan Escape atau klik di luar header.
+  useEffect(() => {
+    if (!buka) return;
+    const saatKey = (e) => {
+      if (e.key === "Escape") setBuka(false);
+    };
+    const saatKlik = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setBuka(false);
+      }
+    };
+    document.addEventListener("keydown", saatKey);
+    document.addEventListener("pointerdown", saatKlik);
+    return () => {
+      document.removeEventListener("keydown", saatKey);
+      document.removeEventListener("pointerdown", saatKlik);
+    };
+  }, [buka]);
+
   return (
     <div className="halaman">
-      <header className="header">
+      <header ref={headerRef} className={`header${buka ? " menu-aktif" : ""}`}>
         <div className="wadah header-isi">
-          <NavLink to="/" className="merek" style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <img src="/muhammadiyah.svg" alt="Logo Muhammadiyah" width="40" height="40"
-              style={{ objectFit: "contain", background: "#fff", borderRadius: "50%", padding: 2 }} />
-            {p ? p.nama_singkat : "Memuat..."}
+          <NavLink to="/" className="merek">
+            <img
+              src="/muhammadiyah.svg"
+              alt="Logo Muhammadiyah"
+              width="40"
+              height="40"
+              className="merek-logo"
+            />
+            <span>{p ? p.nama_singkat : "Memuat..."}</span>
           </NavLink>
-          <button className="tombol-menu" onClick={() => setBuka(!buka)} aria-label="Buka menu">☰</button>
-          <nav className={buka ? "menu terbuka" : "menu"}>
-            {MENU.map((m) => (
-              <NavLink key={m.to} to={m.to} end={m.end} onClick={() => setBuka(false)}>
+          <button
+            type="button"
+            className={`tombol-menu${buka ? " aktif" : ""}`}
+            onClick={() => setBuka(!buka)}
+            aria-label={buka ? "Tutup menu" : "Buka menu"}
+            aria-expanded={buka}
+            aria-controls="navigasi-utama"
+          >
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+          </button>
+          <nav
+            id="navigasi-utama"
+            className={buka ? "menu terbuka" : "menu"}
+            aria-label="Navigasi utama"
+          >
+            {MENU.map((m, i) => (
+              <NavLink
+                key={m.to}
+                to={m.to}
+                end={m.end}
+                style={{ "--i": i }}
+                onClick={() => setBuka(false)}
+              >
                 {m.label}
               </NavLink>
             ))}
           </nav>
         </div>
+        <div className="bilah-progres" aria-hidden="true" />
       </header>
 
+      <div
+        className={`latar-menu${buka ? " terbuka" : ""}`}
+        aria-hidden="true"
+        onClick={() => setBuka(false)}
+      />
+
       <main className="wadah konten">
-        <Outlet />
+        <div key={pathname} className="transisi-halaman">
+          <Outlet />
+        </div>
       </main>
 
       <footer className="footer">
